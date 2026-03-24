@@ -1,0 +1,24 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+class Solution{
+    public:
+        vector<int> sum(vector<int> nums, int target){
+            unordered_map<int, int> mpp;
+
+            int n = nums.size();
+
+            for(int i =0; i<n; i++){
+                int complement = target - nums[i];
+
+                if(mpp.find(complement) != mpp.end()){
+                    return {mpp[complement],i};
+                    }
+
+                  mpp[nums[i]] = i;
+            }
+            
+        return {};
+        }
+};
+
